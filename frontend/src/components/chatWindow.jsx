@@ -1,7 +1,7 @@
 
 import { useEffect, useRef } from "react";
-import MessageBubble from "./MessageBubble";
-import Loader from "./Loader";
+import MessageBubble from "./messagebubble";
+import Loader from "./loader";
 
 function ChatWindow({
   messages = [],

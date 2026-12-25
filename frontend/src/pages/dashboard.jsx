@@ -2,8 +2,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Navbar from "../components/Navbar";
-import { getChats, createChat } from "../services/chatService";
+import Navbar from "../components/navbar";
+import { getChats, createChat } from "../services/chatservice";
 
 import "../styles/dashboard.css";
 

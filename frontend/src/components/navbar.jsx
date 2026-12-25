@@ -1,6 +1,6 @@
 
 import { useNavigate } from "react-router-dom";
-import { logoutUser, getCurrentUser } from "../services/authService";
+import { logoutUser, getCurrentUser } from "../services/authservice";
 import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {

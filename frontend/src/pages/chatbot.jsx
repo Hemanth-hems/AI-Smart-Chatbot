@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
-import ChatWindow from "../components/ChatWindow";
-import ChatInput from "../components/ChatInput";
+import Navbar from "../components/navbar";
+import Sidebar from "../components/sidebar";
+import ChatWindow from "../components/chatWindow";
+import ChatInput from "../components/chatinput";
 
 import {
   getChats,

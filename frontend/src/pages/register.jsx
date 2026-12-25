@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { registerUser } from "../services/authService";
+import { registerUser } from "../services/authservice";
 import "../styles/auth.css";
 
 function Register() {
