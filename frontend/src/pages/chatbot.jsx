@@ -12,13 +12,13 @@ import {
   createChat,
   deleteChat,
   updateChat,
-} from "../services/chatService";
+} from "../services/chatservice";
 
 import {
   sendMessage,
   getChatHistory,
   uploadDocument,
-} from "../services/aiService";
+} from "../services/aiservice";
 
 import "../styles/chatbot.css";
 
