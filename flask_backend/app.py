@@ -1,14 +1,15 @@
+
 import os
 
 from flask import Flask, jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
 
+from database.db import init_db
 from routes.auth_routes import auth_bp
 from routes.chat_routes import chat_bp
 
 
-# Load root .env file
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(ROOT_DIR, ".env"))
 
@@ -16,7 +17,6 @@ load_dotenv(os.path.join(ROOT_DIR, ".env"))
 app = Flask(__name__)
 
 
-# CORS configuration
 CORS(
     app,
     resources={
@@ -33,16 +33,12 @@ CORS(
 )
 
 
-# Register API blueprints
-app.register_blueprint(
-    auth_bp,
-    url_prefix="/api/auth"
-)
+# Initialize PostgreSQL database tables
+init_db()
 
-app.register_blueprint(
-    chat_bp,
-    url_prefix="/api/chats"
-)
+
+app.register_blueprint(auth_bp, url_prefix="/api/auth")
+app.register_blueprint(chat_bp, url_prefix="/api/chats")
 
 
 @app.route("/", methods=["GET"])
