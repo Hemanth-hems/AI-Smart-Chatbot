@@ -4,21 +4,23 @@ from database.db import get_db_connection
 
 def create_chat(user_id, title):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
         cursor.execute(
             """
             INSERT INTO chats (user_id, title)
             VALUES (%s, %s)
+            RETURNING id
             """,
             (user_id, title)
         )
 
+        chat_id = cursor.fetchone()["id"]
         connection.commit()
 
         return {
-            "id": cursor.lastrowid,
+            "id": chat_id,
             "title": title
         }
 
@@ -29,7 +31,7 @@ def create_chat(user_id, title):
 
 def get_all_chats(user_id):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
         cursor.execute(
@@ -51,7 +53,7 @@ def get_all_chats(user_id):
 
 def get_chat_by_id(chat_id, user_id):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
         cursor.execute(
@@ -78,7 +80,7 @@ def update_chat(chat_id, user_id, title):
         cursor.execute(
             """
             UPDATE chats
-            SET title = %s
+            SET title = %s, updated_at = CURRENT_TIMESTAMP
             WHERE id = %s AND user_id = %s
             """,
             (title, chat_id, user_id)
