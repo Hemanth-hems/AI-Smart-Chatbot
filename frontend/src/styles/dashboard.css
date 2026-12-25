@@ -1,0 +1,735 @@
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.navbar {
+  height: 74px;
+  width: 100%;
+  padding: 0 5%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ebe8f5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  box-shadow: 0 3px 18px rgba(35, 25, 75, 0.035);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #201b3a;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #9678ff, #6245e8);
+  color: white;
+  border-radius: 12px;
+
+  font-size: 21px;
+  box-shadow: 0 5px 15px rgba(120, 87, 255, 0.25);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  color: #5e5a73;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-right .secondary-btn {
+  padding: 9px 17px;
+}
+
+/* ==============================
+   DASHBOARD
+================================ */
+
+.dashboard-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 80% 0%,
+      rgba(139, 115, 255, 0.08),
+      transparent 38%
+    ),
+    #f6f5fb;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1240px;
+  padding: 52px 35px 65px;
+  margin: 0 auto;
+}
+
+/* Dashboard Heading */
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  margin-bottom: 38px;
+}
+
+.dashboard-heading h1 {
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  color: #211d3a;
+  margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+  color: #858198;
+  font-size: 14px;
+}
+
+.dashboard-heading .primary-btn {
+  white-space: nowrap;
+}
+
+/* ==============================
+   STAT CARDS
+================================ */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 48px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 27px 26px;
+  min-height: 145px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #ebe8f5;
+  border-radius: 18px;
+
+  box-shadow: 0 5px 22px rgba(35, 25, 75, 0.045);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+
+  background: rgba(130, 100, 255, 0.07);
+
+  right: -35px;
+  top: -35px;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 32px rgba(65, 48, 130, 0.09);
+}
+
+.stat-card span {
+  display: block;
+  color: #858198;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  margin-top: 15px;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #30264e;
+}
+
+/* ==============================
+   RECENT CONVERSATIONS
+================================ */
+
+.recent-section h2 {
+  margin-bottom: 22px;
+
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  color: #28233f;
+}
+
+.dashboard-chat-list {
+  display: grid;
+  gap: 13px;
+}
+
+.dashboard-chat-list button {
+  width: 100%;
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 17px 21px;
+
+  background: #ffffff;
+  border: 1px solid #ebe8f5;
+  border-radius: 14px;
+
+  color: #403a59;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+
+  box-shadow: 0 3px 12px rgba(35, 25, 75, 0.025);
+
+  transition: all 0.25s ease;
+}
+
+.dashboard-chat-list button:hover {
+  transform: translateX(4px);
+  border-color: #a995ff;
+  background: #fcfbff;
+  box-shadow: 0 7px 20px rgba(120, 87, 255, 0.08);
+}
+
+.dashboard-chat-list button span:last-child {
+  color: #7857ff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==============================
+   EMPTY DASHBOARD
+================================ */
+
+.empty-dashboard {
+  padding: 65px 25px;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed #d8d0ef;
+  border-radius: 20px;
+}
+
+.empty-dashboard h3 {
+  font-size: 19px;
+  color: #30294a;
+  font-weight: 750;
+}
+
+.empty-dashboard p {
+  color: #89849c;
+  margin: 10px 0 22px;
+  font-size: 13px;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .dashboard-content {
+    padding: 40px 25px;
+  }
+
+  .dashboard-stats {
+    gap: 15px;
+  }
+
+  .stat-card {
+    padding: 23px 19px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    height: 66px;
+    padding: 0 17px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nav-right {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .dashboard-content {
+    padding: 32px 18px 45px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 35px;
+  }
+
+  .stat-card {
+    min-height: 120px;
+  }
+
+  .dashboard-chat-list button {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-right .secondary-btn {
+    padding: 8px 11px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 25px;
+  }
+}
+
+/* DASHBOARD WELCOME */
+
+.dashboard-welcome {
+  animation: messageAppear 0.4s ease;
+}
+
+.dashboard-eyebrow {
+  display: block;
+  color: #8869eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.dashboard-heading h1 {
+  color: #28243d;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.dashboard-heading h1 span:not(.welcome-wave) {
+  color: #7958e9;
+}
+
+.dashboard-heading p {
+  color: #918ba3;
+  font-size: 13px;
+}
+
+.welcome-wave {
+  display: inline-block;
+  animation: waveHand 2s ease-in-out infinite;
+}
+
+@keyframes waveHand {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(0); }
+}
+
+/* NEW CONVERSATION BUTTON */
+
+.dashboard-new-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: all 0.25s ease;
+}
+
+.dashboard-new-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.dashboard-new-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* BUTTON SPINNER */
+
+.dashboard-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: dashboardSpin 0.7s linear infinite;
+}
+
+@keyframes dashboardSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* DASHBOARD STAT CARDS */
+
+.dashboard-stats {
+  gap: 18px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(65,45,130,0.09);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.stat-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.conversations-icon {
+  color: #7858e9;
+  background: #eeeaff;
+}
+
+.assistant-icon {
+  color: #199c78;
+  background: #e5f8f0;
+}
+
+.platform-icon {
+  color: #df8a42;
+  background: #fff2e5;
+}
+
+.stat-card small {
+  display: block;
+  margin-top: 5px;
+  color: #aaa4b7;
+  font-size: 10px;
+}
+
+/* RECENT CONVERSATIONS */
+
+.recent-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.recent-heading h2 {
+  margin: 0 0 6px;
+  color: #302b43;
+  font-size: 19px;
+}
+
+.recent-heading p {
+  margin: 0;
+  color: #9690a5;
+  font-size: 12px;
+}
+
+.view-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  color: #7857e9;
+  background: #f0edff;
+  border: none;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.view-all-btn:hover {
+  background: #e5deff;
+}
+
+/* EMPTY DASHBOARD */
+
+.empty-dashboard {
+  padding: 45px 20px;
+  text-align: center;
+  background: rgba(255,255,255,0.8);
+  border: 1px dashed #dcd5f0;
+  border-radius: 17px;
+}
+
+.empty-dashboard-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  color: #7958e9;
+  background: #f0edff;
+  border-radius: 16px;
+}
+
+.empty-dashboard-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.empty-dashboard h3 {
+  color: #302b43;
+  font-size: 16px;
+}
+
+.empty-dashboard p {
+  max-width: 350px;
+  margin: 8px auto 20px;
+  color: #9690a5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* CHAT LIST */
+
+.dashboard-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-chat-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  background: white;
+  border: 1px solid #eeebf5;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dashboard-chat-item:hover {
+  transform: translateX(4px);
+  border-color: #c7b8ff;
+  box-shadow: 0 7px 20px rgba(65,45,130,0.06);
+}
+
+.dashboard-chat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #7958e9;
+  background: #f0edff;
+  border-radius: 11px;
+}
+
+.dashboard-chat-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashboard-chat-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #39344e;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-chat-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8b78d6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ERROR AND LOADING */
+
+.dashboard-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  color: #bd3e58;
+  background: #fff0f2;
+  border: 1px solid #ffdce3;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.dashboard-error button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #bd3e58;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.dashboard-error button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.dashboard-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 35px;
+  color: #89839b;
+  font-size: 12px;
+}
+
+/* DASHBOARD TIP */
+
+.dashboard-tip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 14px 17px;
+  background: #f0edff;
+  border: 1px solid #e6e0ff;
+  border-radius: 12px;
+}
+
+.dashboard-tip > span {
+  color: #7958e9;
+  font-size: 20px;
+}
+
+.dashboard-tip p {
+  margin: 0;
+  color: #77708d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dashboard-tip strong {
+  color: #51417f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dashboard-chat-item {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-wave,
+  .dashboard-spinner {
+    animation: none;
+  }
+}

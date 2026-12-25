@@ -1,0 +1,641 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   1. GLOBAL THEME
+===================================== */
+
+:root {
+  font-family: 'Inter', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #7857ff;
+  --primary-dark: #6242e8;
+  --primary-light: #eee9ff;
+
+  --background: #f5f6fc;
+  --surface: #ffffff;
+  --surface-soft: #faf9ff;
+
+  --text-primary: #19172b;
+  --text-secondary: #77758c;
+  --border: #e9e7f1;
+
+  --sidebar-bg: #171629;
+  --sidebar-text: #d8d5ed;
+
+  --success: #16a37b;
+  --danger: #e34e69;
+
+  --shadow-sm: 0 4px 15px rgba(35, 25, 75, 0.05);
+  --shadow-md: 0 10px 35px rgba(35, 25, 75, 0.08);
+  --shadow-lg: 0 20px 60px rgba(35, 25, 75, 0.12);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+/* =====================================
+   2. RESET & BASE STYLES
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+textarea {
+  outline: none;
+}
+
+::selection {
+  background: #dcd3ff;
+  color: #352078;
+}
+
+/* =====================================
+   3. ACCESSIBILITY
+===================================== */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(120, 87, 255, 0.45);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   4. SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5d0e6;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a99bcf;
+}
+
+/* =====================================
+   5. BUTTONS
+===================================== */
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 21px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8666ff, #6245e8);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(120, 87, 255, 0.22);
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(120, 87, 255, 0.3);
+}
+
+.secondary-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: var(--primary-light);
+  border-color: #d5caff;
+  color: var(--primary-dark);
+}
+
+/* =====================================
+   6. ERROR MESSAGES
+===================================== */
+
+.error-message,
+.chat-error {
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ffd5dd;
+  border-radius: 11px;
+  background: #fff1f3;
+  color: #c43e59;
+  font-size: 13px;
+}
+
+/* =====================================
+   7. COMMON CARDS
+===================================== */
+
+.stat-card,
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =====================================
+   8. NAVBAR
+===================================== */
+
+.navbar {
+  min-height: 74px;
+  width: 100%;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ebe8f5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 18px rgba(35, 25, 75, 0.035);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #201b3a;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #5e5a73;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Navbar user profile */
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 13px 5px 5px;
+  border-radius: 12px;
+  transition: background 0.25s ease;
+}
+
+.nav-user:hover {
+  background: #f1efff;
+}
+
+.nav-user-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  background: #eeeaff;
+  border-radius: 11px;
+}
+
+.nav-user-avatar svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-user-label {
+  color: #9290a3;
+  font-size: 10px;
+}
+
+.nav-user-name {
+  color: #242238;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Navbar logout */
+
+.navbar-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.navbar-logout svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navbar-logout:hover {
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   9. THEME TOGGLE
+===================================== */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   10. ANIMATIONS
+===================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* =====================================
+   11. DARK MODE THEME
+===================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #11111f;
+  --surface: #1b1a2b;
+  --surface-soft: #232237;
+
+  --text-primary: #f2f0ff;
+  --text-secondary: #aaa6c0;
+  --border: #343149;
+
+  --primary-light: #302650;
+
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 10px 35px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Body */
+
+:root[data-theme="dark"] body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+/* Navbar */
+
+:root[data-theme="dark"] .navbar {
+  background: rgba(27, 26, 43, 0.94);
+  border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .brand {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .nav-right {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .nav-user:hover {
+  background: #302d46;
+}
+
+:root[data-theme="dark"] .nav-user-avatar {
+  background: #302650;
+  color: #ad98ff;
+}
+
+:root[data-theme="dark"] .nav-user-name {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .nav-user-label {
+  color: var(--text-secondary);
+}
+
+/* Buttons */
+
+:root[data-theme="dark"] .secondary-btn {
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .secondary-btn:hover:not(:disabled) {
+  background: #302650;
+  border-color: #7459c9;
+  color: #c5b5ff;
+}
+
+/* Form controls */
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea {
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #9994ad;
+}
+
+/* Scrollbar and selection */
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #49445f;
+}
+
+:root[data-theme="dark"] ::selection {
+  background: #59459a;
+  color: #ffffff;
+}
+
+/* =====================================
+   12. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 13px;
+  }
+
+  .primary-btn {
+    padding: 11px 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    min-height: 66px;
+    padding: 0 17px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nav-right {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    min-width: 320px;
+  }
+
+  .nav-user-label {
+    display: none;
+  }
+
+  .nav-user {
+    gap: 5px;
+    padding-right: 5px;
+  }
+
+  .nav-user-name {
+    font-size: 11px;
+  }
+
+  .navbar-logout {
+    padding: 9px;
+  }
+
+  .theme-toggle {
+    padding: 8px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-right .secondary-btn {
+    padding: 8px 11px;
+  }
+}
+
+/* =====================================
+   13. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================
+   THEME TOGGLE VISIBILITY FIX
+===================================== */
+
+.navbar {
+  position: sticky;
+  z-index: 1000;
+}
+
+.nav-right {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: visible;
+}
+
+.nav-right .theme-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 115px;
+  min-height: 38px;
+  padding: 9px 13px;
+  margin: 0;
+  position: relative;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1001;
+  background: #eee9ff;
+  color: #6242e8;
+  border: 1px solid #d5caff;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-right .theme-toggle:hover {
+  background: #e2d9ff;
+  border-color: #7857ff;
+}
+
+:root[data-theme="dark"] .nav-right .theme-toggle {
+  background: #302650;
+  color: #d5caff;
+  border-color: #59458a;
+}
+
+@media (max-width: 700px) {
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-right .theme-toggle {
+    min-width: auto;
+    padding: 8px;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,83 @@
+@baseUrl = http://127.0.0.1:5000
+@aiUrl = http://127.0.0.1:8000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3OTgxMTAwMzB9.wN12mv3KscjsjSb3adRIsV1veEchiTWwlb5Glg9ZfMc
+@chatId = 3
+
+### 1. Register User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Hemanth",
+  "email": "hemanth@example.com",
+  "password": "Hemanth@123"
+}
+
+###
+
+### 2. Login User
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "hemanth@example.com",
+  "password": "Hemanth@123"
+}
+
+###
+
+### 3. Create New Chat
+POST {{baseUrl}}/api/chats
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "AI Smart Chatbot Conversation"
+}
+
+###
+
+### 4. Get All Chats
+GET {{baseUrl}}/api/chats
+Authorization: Bearer {{token}}
+
+###
+
+### 5. Get Single Chat
+GET {{baseUrl}}/api/chats/{{chatId}}
+Authorization: Bearer {{token}}
+
+###
+
+### 6. Rename Chat
+PUT {{baseUrl}}/api/chats/{{chatId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "AI Learning Conversation"
+}
+
+###
+
+### 7. AI Chat
+POST {{aiUrl}}/api/ai/chat
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "chat_id": {{chatId}},
+  "message": "Hello, introduce yourself"
+}
+
+###
+
+### 8. Get AI Chat History
+GET {{aiUrl}}/api/ai/history/{{chatId}}
+Authorization: Bearer {{token}}
+
+###
+
+### 9. Delete Chat
+DELETE {{baseUrl}}/api/chats/{{chatId}}
+Authorization: Bearer {{token}}

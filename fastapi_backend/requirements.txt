@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+google-genai
+mysql-connector-python
+python-dotenv
+PyJWT
+python-multipart
+pypdf
+python-docx
