@@ -1,10 +1,10 @@
 
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import Chatbot from "./pages/Chatbot";
+import Login from "./pages/login";
+import Register from "./pages/register";
+import Dashboard from "./pages/dashboard";
+import Chatbot from "./pages/chatbot";
 
 function App() {
   const isAuthenticated = Boolean(localStorage.getItem("token"));
