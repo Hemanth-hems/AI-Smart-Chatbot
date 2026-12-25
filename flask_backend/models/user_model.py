@@ -1,21 +1,24 @@
+
 from database.db import get_db_connection
 
 
 def create_user(name, email, password_hash):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
         query = """
             INSERT INTO users (name, email, password)
             VALUES (%s, %s, %s)
+            RETURNING id
         """
 
         cursor.execute(query, (name, email, password_hash))
+        user_id = cursor.fetchone()["id"]
         connection.commit()
 
         return {
-            "id": cursor.lastrowid,
+            "id": user_id,
             "name": name,
             "email": email
         }
@@ -27,7 +30,7 @@ def create_user(name, email, password_hash):
 
 def get_user_by_email(email):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
         cursor.execute(
@@ -44,7 +47,7 @@ def get_user_by_email(email):
 
 def get_user_by_id(user_id):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
         cursor.execute(
