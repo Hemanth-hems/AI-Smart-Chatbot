@@ -14,41 +14,42 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT_DIR / ".env")
 
 
-# Create document table whenever required.
 def ensure_document_table(cursor):
-    cursor.execute(
-        """
-        CREATE TABLE IF NOT EXISTS chat_documents (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            chat_id INT NOT NULL,
-            user_id INT NOT NULL,
-            filename VARCHAR(255) NOT NULL,
-            content LONGTEXT NOT NULL,
-            uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            UNIQUE KEY unique_chat_document (chat_id),
-            FOREIGN KEY (chat_id) REFERENCES chats(id)
-                ON DELETE CASCADE
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS messages (
+            id SERIAL PRIMARY KEY,
+            chat_id INTEGER NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+            role VARCHAR(20) NOT NULL,
+            content TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
-        """
-    )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS chat_documents (
+            id SERIAL PRIMARY KEY,
+            chat_id INTEGER NOT NULL UNIQUE REFERENCES chats(id) ON DELETE CASCADE,
+            user_id INTEGER NOT NULL,
+            filename VARCHAR(255) NOT NULL,
+            content TEXT NOT NULL,
+            uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
 
 
-# Extract text from uploaded documents.
 def extract_document_text(filename, file_content):
     extension = Path(filename).suffix.lower()
 
     if extension == ".pdf":
         pdf = PdfReader(io.BytesIO(file_content))
         text = "\n".join(
-            page.extract_text() or ""
-            for page in pdf.pages
+            page.extract_text() or "" for page in pdf.pages
         )
 
     elif extension == ".docx":
         document = Document(io.BytesIO(file_content))
         text = "\n".join(
-            paragraph.text
-            for paragraph in document.paragraphs
+            paragraph.text for paragraph in document.paragraphs
         )
 
     elif extension == ".txt":
@@ -58,27 +59,18 @@ def extract_document_text(filename, file_content):
         raise ValueError("Unsupported document format")
 
     if not text.strip():
-        raise ValueError(
-            "No readable text found in the uploaded document"
-        )
+        raise ValueError("No readable text found in the uploaded document")
 
-    if len(text) > 100000:
-        text = text[:100000]
-
-    return text
+    return text[:100000]
 
 
-# Upload and save document context for a chat.
-def process_uploaded_document(
-    chat_id,
-    user_id,
-    filename,
-    file_content
-):
+def process_uploaded_document(chat_id, user_id, filename, file_content):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
+        ensure_document_table(cursor)
+
         cursor.execute(
             "SELECT id FROM chats WHERE id = %s AND user_id = %s",
             (chat_id, user_id)
@@ -87,26 +79,19 @@ def process_uploaded_document(
         if not cursor.fetchone():
             raise ValueError("Chat not found")
 
-        extracted_text = extract_document_text(
-            filename,
-            file_content
-        )
+        extracted_text = extract_document_text(filename, file_content)
 
-        ensure_document_table(cursor)
-
-        cursor.execute(
-            """
+        cursor.execute("""
             INSERT INTO chat_documents
                 (chat_id, user_id, filename, content)
             VALUES (%s, %s, %s, %s)
-            ON DUPLICATE KEY UPDATE
-                user_id = VALUES(user_id),
-                filename = VALUES(filename),
-                content = VALUES(content),
+            ON CONFLICT (chat_id)
+            DO UPDATE SET
+                user_id = EXCLUDED.user_id,
+                filename = EXCLUDED.filename,
+                content = EXCLUDED.content,
                 uploaded_at = CURRENT_TIMESTAMP
-            """,
-            (chat_id, user_id, filename, extracted_text)
-        )
+        """, (chat_id, user_id, filename, extracted_text))
 
         connection.commit()
 
@@ -124,12 +109,13 @@ def process_uploaded_document(
         connection.close()
 
 
-# Generate AI Response.
 def generate_ai_response(chat_id, user_id, message):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
+        ensure_document_table(cursor)
+
         cursor.execute(
             "SELECT id FROM chats WHERE id = %s AND user_id = %s",
             (chat_id, user_id)
@@ -141,18 +127,14 @@ def generate_ai_response(chat_id, user_id, message):
         api_key = os.getenv("GEMINI_API_KEY")
 
         if not api_key:
-            raise RuntimeError("GEMINI_API_KEY is missing in .env")
+            raise RuntimeError("GEMINI_API_KEY is missing")
 
-        # Get previous conversation.
-        cursor.execute(
-            """
+        cursor.execute("""
             SELECT role, content
             FROM messages
             WHERE chat_id = %s
             ORDER BY id ASC
-            """,
-            (chat_id,)
-        )
+        """, (chat_id,))
 
         previous_messages = cursor.fetchall()
 
@@ -161,57 +143,32 @@ def generate_ai_response(chat_id, user_id, message):
             "Give clear, accurate and friendly answers."
         ]
 
-        # Ensure document table exists before querying it.
-        ensure_document_table(cursor)
-
-        # Get uploaded document for this chat.
-        cursor.execute(
-            """
+        cursor.execute("""
             SELECT filename, content
             FROM chat_documents
             WHERE chat_id = %s AND user_id = %s
-            """,
-            (chat_id, user_id)
-        )
+        """, (chat_id, user_id))
 
         document = cursor.fetchone()
 
         if document:
             conversation.append(
-                f"""
-                Uploaded Document: {document['filename']}
-
-                Document Content:
-                {document['content']}
-
-                Instructions:
-                Answer questions about the uploaded document
-                using its content. If the answer is not present
-                in the document, clearly mention that.
-                """
+                f"Uploaded Document: {document['filename']}\n"
+                f"Document Content:\n{document['content']}\n"
+                "Answer document questions using this content."
             )
 
-        # Add previous messages.
         for item in previous_messages:
-            role = (
-                "User"
-                if item["role"] == "user"
-                else "Assistant"
-            )
-
-            conversation.append(
-                f"{role}: {item['content']}"
-            )
+            role = "User" if item["role"] == "user" else "Assistant"
+            conversation.append(f"{role}: {item['content']}")
 
         conversation.append(f"User: {message}")
-
-        prompt = "\n\n".join(conversation)
 
         client = genai.Client(api_key=api_key)
 
         response = client.models.generate_content(
             model="gemini-2.5-flash",
-            contents=prompt
+            contents="\n\n".join(conversation)
         )
 
         reply = response.text
@@ -219,35 +176,23 @@ def generate_ai_response(chat_id, user_id, message):
         if not reply:
             raise RuntimeError("Gemini returned an empty response")
 
-        # Save user message.
-        cursor.execute(
-            """
+        cursor.execute("""
             INSERT INTO messages (chat_id, role, content)
             VALUES (%s, %s, %s)
-            """,
-            (chat_id, "user", message)
-        )
+        """, (chat_id, "user", message))
 
-        # Save AI response.
-        cursor.execute(
-            """
+        cursor.execute("""
             INSERT INTO messages (chat_id, role, content)
             VALUES (%s, %s, %s)
-            """,
-            (chat_id, "assistant", reply)
-        )
+        """, (chat_id, "assistant", reply))
 
-        cursor.execute(
-            """
+        cursor.execute("""
             UPDATE chats
             SET updated_at = CURRENT_TIMESTAMP
             WHERE id = %s
-            """,
-            (chat_id,)
-        )
+        """, (chat_id,))
 
         connection.commit()
-
         return reply
 
     except Exception:
@@ -259,12 +204,13 @@ def generate_ai_response(chat_id, user_id, message):
         connection.close()
 
 
-# Get Chat History.
 def get_chat_history(chat_id, user_id):
     connection = get_db_connection()
-    cursor = connection.cursor(dictionary=True)
+    cursor = connection.cursor()
 
     try:
+        ensure_document_table(cursor)
+
         cursor.execute(
             "SELECT id FROM chats WHERE id = %s AND user_id = %s",
             (chat_id, user_id)
@@ -273,15 +219,12 @@ def get_chat_history(chat_id, user_id):
         if not cursor.fetchone():
             raise ValueError("Chat not found")
 
-        cursor.execute(
-            """
+        cursor.execute("""
             SELECT id, role, content, created_at
             FROM messages
             WHERE chat_id = %s
             ORDER BY id ASC
-            """,
-            (chat_id,)
-        )
+        """, (chat_id,))
 
         messages = cursor.fetchall()
 
