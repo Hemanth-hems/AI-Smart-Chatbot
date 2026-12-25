@@ -1,4 +1,3 @@
-
 import os
 
 from flask import Flask, jsonify
@@ -13,20 +12,26 @@ from routes.chat_routes import chat_bp
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(ROOT_DIR, ".env"))
 
+
 app = Flask(__name__)
 
-# CORS configuration for local and deployed frontend
+
+# CORS configuration
 CORS(
     app,
     resources={
-        r"/api/*": {
+        r"/api/.*": {
             "origins": [
                 "http://localhost:5173",
+                "http://127.0.0.1:5173",
                 "https://ai-smart-chatbot-frontend.onrender.com"
             ]
         }
-    }
+    },
+    allow_headers=["Content-Type", "Authorization"],
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 )
+
 
 # Register API blueprints
 app.register_blueprint(
